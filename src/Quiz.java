@@ -2,6 +2,7 @@ import java.util.Scanner;
 public class Quiz {
 	Question[] questions;
 	int score = 0;
+	int late=0;
 	public Quiz(Question[] questions) {
 		this.questions= questions;
 	}
@@ -13,7 +14,31 @@ public class Quiz {
 			for(int j=0;j<q.options.length;j++) {
 				System.out.println((j+1) + ". " + q.options[j]);
 			}
+			long StartT=System.currentTimeMillis();
 			int answer= sc.nextInt();
+			long EndT=System.currentTimeMillis();
+			if(EndT-StartT>5000) {
+				if(late==0) {
+				System.out.println("Faster mate! You ain't getting no points for this one..");
+				late++;
+				continue;
+				}
+				else if(late==1) {
+				System.out.println("Late again? Is 5 seconds really not enough?!");
+				late++;
+				continue;
+				}
+				else if(late==2) {
+				System.out.println("3rd time.. You just lost 6 points, you might as well just quit.");
+				late++;
+				continue;
+				}
+				else {
+				System.out.println("There's no more hope my Friend, you already lost the quiz.");
+				late++;
+				continue;
+				}
+			}
 			if(answer < 1 || answer > q.options.length){
     		System.out.println("Invalid choice!");
     		continue;
